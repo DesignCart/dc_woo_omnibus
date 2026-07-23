@@ -67,3 +67,5 @@ No settings required. Everything works out of the box.
 = 1.0.0 =
 * Initial release.
 
+ 👨‍💻 author: <a href="https://www.designcart.pl/pawel-nosko.html">Paweł Nosko</a>
+ Project page: <a href="https://www.designcart.pl/laboratorium/269-pokazywanie-najnizszej-ceny-z-ostatnich-30-dni-w-woocommerce-gotowe-rozwiazanie-dla-omnibus.html">Pokazywanie najniższej ceny z ostatnich 30 dni w Woocommerce - gotowe rozwiązanie dla OMNIBUS</a>
