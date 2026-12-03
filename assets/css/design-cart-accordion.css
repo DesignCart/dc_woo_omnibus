@@ -1,0 +1,115 @@
+/**
+ * Design Cart Omnibus Price History for WooCommerce
+ *
+ * Autor: Paweł Nosko
+ * Firma: Design Cart
+ * Adres strony firmowej: https://www.designcart.pl
+ */
+
+.design-cart-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.design-cart-accordion__item {
+  border: 1.5px solid var(--design-cart-border, #d8dee8);
+  border-radius: var(--design-cart-radius, 10px);
+  background: var(--design-cart-bg, #fff);
+  overflow: hidden;
+  transition: border-color var(--design-cart-transition, 180ms ease), box-shadow var(--design-cart-transition, 180ms ease);
+}
+
+.design-cart-accordion__item.design-cart-open {
+  border-color: color-mix(in srgb, var(--design-cart-brand, #1fa28c) 35%, var(--design-cart-border, #d8dee8));
+  box-shadow: var(--design-cart-shadow-sm, 0 1px 2px rgba(38, 44, 56, 0.06));
+}
+
+.design-cart-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--design-cart-text, #262c38);
+  text-align: left;
+  transition: background var(--design-cart-transition, 180ms ease);
+}
+
+.design-cart-accordion__trigger:hover {
+  background: var(--design-cart-bg-muted, #f4f7f9);
+}
+
+.design-cart-accordion__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--design-cart-radius-sm, 6px);
+  background: linear-gradient(135deg, rgba(var(--design-cart-brand-rgb, 31, 162, 140), 0.14), rgba(var(--design-cart-accent-rgb, 28, 167, 202), 0.12));
+  color: var(--design-cart-brand, #1fa28c);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.design-cart-accordion__title {
+  flex: 1;
+}
+
+.design-cart-accordion__sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--design-cart-text-muted, #5c6578);
+  margin-top: 0.15rem;
+}
+
+.design-cart-accordion__chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--design-cart-text-muted, #5c6578);
+  transition: rotate var(--design-cart-transition-slow, 320ms ease);
+}
+
+.design-cart-accordion__item.design-cart-open .design-cart-accordion__chevron {
+  rotate: 180deg;
+  color: var(--design-cart-brand, #1fa28c);
+}
+
+.design-cart-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--design-cart-transition-slow, 320ms ease);
+}
+
+.design-cart-accordion__item.design-cart-open .design-cart-accordion__panel {
+  grid-template-rows: 1fr;
+}
+
+.design-cart-accordion__content {
+  overflow: hidden;
+}
+
+.design-cart-accordion__body {
+  padding: 0 1.15rem 1.15rem;
+  color: var(--design-cart-text-muted, #5c6578);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.design-cart-interface.design-cart-dark .design-cart-accordion__item,
+.design-cart-page.design-cart-dark .design-cart-accordion__item {
+  background: var(--design-cart-surface, #262c38);
+}
+
+.design-cart-interface.design-cart-dark .design-cart-accordion__trigger:hover,
+.design-cart-page.design-cart-dark .design-cart-accordion__trigger:hover {
+  background: var(--design-cart-bg-muted, #222833);
+}

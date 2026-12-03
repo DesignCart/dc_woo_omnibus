@@ -1,0 +1,96 @@
+/**
+ * Design Cart Omnibus Price History for WooCommerce
+ *
+ * Autor: Paweł Nosko
+ * Firma: Design Cart
+ * Adres strony firmowej: https://www.designcart.pl
+ */
+
+.design-cart-interface,
+.design-cart-page {
+  --design-cart-brand: #1fa28c;
+  --design-cart-brand-rgb: 31, 162, 140;
+  --design-cart-brand-deep: #0d6b5c;
+  --design-cart-brand-hover: #178a77;
+  --design-cart-brand-active: #137566;
+  --design-cart-brand-subtle: rgba(var(--design-cart-brand-rgb), 0.1);
+  --design-cart-brand-glow: rgba(var(--design-cart-brand-rgb), 0.35);
+
+  --design-cart-accent: #1ca7ca;
+  --design-cart-accent-rgb: 28, 167, 202;
+  --design-cart-accent-subtle: rgba(var(--design-cart-accent-rgb), 0.12);
+
+  --design-cart-ink: #0f172a;
+  --design-cart-ink-rgb: 15, 23, 42;
+  --design-cart-dark: #262c38;
+  --design-cart-dark-rgb: 38, 44, 56;
+
+  --design-cart-text: var(--design-cart-dark);
+  --design-cart-text-muted: #5c6578;
+  --design-cart-muted: #64748b;
+  --design-cart-text-inverse: #ffffff;
+
+  --design-cart-bg: #ffffff;
+  --design-cart-bg-muted: #f4f7f9;
+  --design-cart-surface: #ffffff;
+  --design-cart-surface-2: #f8fafc;
+  --design-cart-bg-elevated: #ffffff;
+
+  --design-cart-border: #d8dee8;
+  --design-cart-line: rgba(15, 23, 42, 0.08);
+  --design-cart-border-focus: var(--design-cart-brand);
+
+  --design-cart-success: #22a06b;
+  --design-cart-success-rgb: 34, 160, 107;
+  --design-cart-success-subtle: rgba(var(--design-cart-success-rgb), 0.1);
+
+  --design-cart-error: #e5484d;
+  --design-cart-error-rgb: 229, 72, 77;
+  --design-cart-error-subtle: rgba(var(--design-cart-error-rgb), 0.1);
+
+  --design-cart-warning: #f5a623;
+  --design-cart-warning-rgb: 245, 166, 35;
+  --design-cart-warning-subtle: rgba(var(--design-cart-warning-rgb), 0.12);
+
+  --design-cart-radius-sm: 6px;
+  --design-cart-radius: 10px;
+  --design-cart-radius-lg: 14px;
+  --design-cart-radius-xl: 18px;
+  --design-cart-radius-full: 9999px;
+
+  --design-cart-space-xs: 0.25rem;
+  --design-cart-space-sm: 0.5rem;
+  --design-cart-space: 0.75rem;
+  --design-cart-space-md: 1rem;
+  --design-cart-space-lg: 1.5rem;
+  --design-cart-space-xl: 2rem;
+
+  --design-cart-shadow-sm: 0 1px 2px rgba(var(--design-cart-dark-rgb), 0.06);
+  --design-cart-shadow: 0 4px 16px rgba(var(--design-cart-dark-rgb), 0.08);
+  --design-cart-shadow-lg: 0 12px 40px rgba(var(--design-cart-dark-rgb), 0.12);
+  --design-cart-shadow-card: 0 24px 64px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  --design-cart-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --design-cart-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --design-cart-transition-slow: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.design-cart-interface.design-cart-dark,
+.design-cart-page.design-cart-dark {
+  --design-cart-text: #e8ecf2;
+  --design-cart-text-muted: #9aa3b5;
+  --design-cart-muted: #9aa3b5;
+  --design-cart-bg: #1a1f28;
+  --design-cart-bg-muted: #222833;
+  --design-cart-surface: #262c38;
+  --design-cart-surface-2: #222833;
+  --design-cart-bg-elevated: #262c38;
+  --design-cart-border: #3a4254;
+  --design-cart-line: rgba(255, 255, 255, 0.08);
+}
+
+.design-cart-page {
+  font-family: var(--design-cart-font);
+  color: var(--design-cart-text);
+  -webkit-font-smoothing: antialiased;
+}

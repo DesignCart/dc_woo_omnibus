@@ -1,0 +1,232 @@
+/**
+ * Design Cart Omnibus Price History for WooCommerce
+ *
+ * Autor: Paweł Nosko
+ * Firma: Design Cart
+ * Adres strony firmowej: https://www.designcart.pl
+ */
+
+/* ── Underline tabs (wewnętrzne, np. języki SEO) ── */
+.design-cart-interface .design-cart-tabs:not(.design-cart-nav),
+.design-cart-tabs:not(.design-cart-nav) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 2px solid var(--design-cart-border, #d8dee8);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.design-cart-interface .design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn,
+.design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--design-cart-text-muted, #5c6578);
+  padding: 0.85rem 1.25rem;
+  margin-bottom: -2px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--design-cart-transition, 180ms ease), border-color var(--design-cart-transition, 180ms ease);
+}
+
+.design-cart-interface .design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn:hover,
+.design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn:hover {
+  color: var(--design-cart-brand, #1fa28c);
+}
+
+.design-cart-interface .design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn.design-cart-active,
+.design-cart-interface .design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn.is-active,
+.design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn.design-cart-active,
+.design-cart-tabs:not(.design-cart-nav) .design-cart-tabs__btn.is-active {
+  color: var(--design-cart-brand, #1fa28c);
+  border-bottom-color: var(--design-cart-brand, #1fa28c);
+}
+
+/* ── Pill nav — główne taby modułu (jak settings.twig) ── */
+.design-cart-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.95rem 1.5rem 1.05rem;
+  margin: 0;
+  background: linear-gradient(180deg, #fafcfd 0%, #fff 100%);
+  border-bottom: 1px solid var(--design-cart-line, rgba(15, 23, 42, 0.08));
+  list-style: none;
+}
+
+.design-cart-form-card .design-cart-nav.design-cart-tabs,
+.design-cart-card .design-cart-nav.design-cart-tabs {
+  padding: 1rem 1.75rem 1.15rem;
+  gap: 0.45rem;
+}
+
+.design-cart-form-card .design-cart-nav.design-cart-tabs .design-cart-nav__btn,
+.design-cart-form-card .design-cart-nav.design-cart-tabs .design-cart-tabs__btn,
+.design-cart-card .design-cart-nav.design-cart-tabs .design-cart-nav__btn,
+.design-cart-card .design-cart-nav.design-cart-tabs .design-cart-tabs__btn {
+  margin-bottom: 0;
+  border-bottom: none;
+  border-radius: var(--design-cart-radius-full, 9999px);
+}
+
+.design-cart-nav__btn,
+.design-cart-nav .design-cart-tabs__btn {
+  appearance: none;
+  border: 1.5px solid transparent;
+  background: var(--design-cart-surface-2, #f8fafc);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13.44px;
+  color: var(--design-cart-muted, #64748b);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--design-cart-radius-full, 9999px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.25;
+}
+
+.design-cart-nav__btn i,
+.design-cart-nav__btn .design-cart-icon,
+.design-cart-nav .design-cart-tabs__btn i,
+.design-cart-nav .design-cart-tabs__btn .design-cart-icon {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.design-cart-nav__btn:hover,
+.design-cart-nav .design-cart-tabs__btn:hover {
+  color: var(--design-cart-brand, #1fa28c);
+  border-color: rgba(var(--design-cart-brand-rgb, 31, 162, 140), 0.25);
+  background: rgba(var(--design-cart-brand-rgb, 31, 162, 140), 0.06);
+}
+
+.design-cart-nav__btn.design-cart-active,
+.design-cart-nav__btn.is-active,
+.design-cart-nav__btn.design-cart-active:hover,
+.design-cart-nav__btn.is-active:hover,
+.design-cart-nav__btn.design-cart-active:focus,
+.design-cart-nav__btn.is-active:focus,
+.design-cart-nav .design-cart-tabs__btn.design-cart-active,
+.design-cart-nav .design-cart-tabs__btn.is-active {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--design-cart-brand, #1fa28c) 0%, var(--design-cart-accent, #1ca7ca) 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 20px var(--design-cart-brand-glow, rgba(31, 162, 140, 0.35));
+}
+
+.design-cart-nav__btn.design-cart-active i,
+.design-cart-nav__btn.design-cart-active .design-cart-icon,
+.design-cart-nav__btn.is-active i,
+.design-cart-nav__btn.is-active .design-cart-icon,
+.design-cart-nav__btn.design-cart-active:hover i,
+.design-cart-nav__btn.design-cart-active:hover .design-cart-icon,
+.design-cart-nav__btn.is-active:hover i,
+.design-cart-nav__btn.is-active:hover .design-cart-icon {
+  color: #fff !important;
+  opacity: 1;
+}
+
+/* ── Panele tabów ── */
+.design-cart-interface .design-cart-tab-panel,
+.design-cart-tab-panel {
+  display: none;
+}
+
+.design-cart-interface .design-cart-tab-panel.design-cart-active,
+.design-cart-interface .design-cart-tab-panel.is-active,
+.design-cart-form-card .design-cart-tab-panel.design-cart-active,
+.design-cart-form-card .design-cart-tab-panel.is-active,
+.design-cart-tab-panel.design-cart-active,
+.design-cart-tab-panel.is-active {
+  display: block;
+  animation: dcFadeUp 0.35s ease;
+}
+
+.design-cart-interface .design-cart-lang-panel,
+.design-cart-lang-panel {
+  display: none;
+}
+
+.design-cart-interface .design-cart-lang-panel.design-cart-active,
+.design-cart-interface .design-cart-lang-panel.is-active,
+.design-cart-lang-panel.design-cart-active,
+.design-cart-lang-panel.is-active {
+  display: block;
+}
+
+/* ── Language pills ── */
+.design-cart-pills,
+.design-cart-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+  list-style: none;
+  padding: 0;
+}
+
+.design-cart-pills__btn,
+.design-cart-lang-pill,
+.design-cart-lang-pills .design-cart-tabs__btn {
+  appearance: none;
+  border: 1.5px solid var(--design-cart-line, rgba(15, 23, 42, 0.08));
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14.08px;
+  color: var(--design-cart-muted, #64748b);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--design-cart-radius-full, 9999px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+}
+
+.design-cart-pills__btn:hover,
+.design-cart-lang-pill:hover,
+.design-cart-lang-pills .design-cart-tabs__btn:hover {
+  border-color: rgba(var(--design-cart-brand-rgb, 31, 162, 140), 0.4);
+  color: var(--design-cart-brand, #1fa28c);
+}
+
+.design-cart-pills__btn.design-cart-active,
+.design-cart-pills__btn.is-active,
+.design-cart-lang-pill.design-cart-active,
+.design-cart-lang-pill.is-active,
+.design-cart-lang-pills .design-cart-tabs__btn.design-cart-active,
+.design-cart-lang-pills .design-cart-tabs__btn.is-active {
+  background: var(--design-cart-ink, #0f172a);
+  border-color: var(--design-cart-ink, #0f172a);
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+}
+
+@keyframes dcFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .design-cart-form-card .design-cart-nav.design-cart-tabs,
+  .design-cart-card .design-cart-nav.design-cart-tabs {
+    padding: 0.85rem 1.1rem 0.95rem;
+    gap: 0.35rem;
+  }
+
+  .design-cart-nav__btn,
+  .design-cart-nav .design-cart-tabs__btn {
+    font-size: 12.8px;
+    padding: 0.45rem 0.8rem;
+  }
+}

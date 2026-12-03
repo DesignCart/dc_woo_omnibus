@@ -1,0 +1,232 @@
+/**
+ * Design Cart Omnibus Price History for WooCommerce
+ *
+ * Autor: Paweł Nosko
+ * Firma: Design Cart
+ * Adres strony firmowej: https://www.designcart.pl
+ */
+
+.design-cart-dimension {
+  --design-cart-dim-track: var(--design-cart-bg-muted, #f4f7f9);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.design-cart-dimension__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--design-cart-text, #262c38);
+}
+
+.design-cart-dimension__control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Range — spójny z design-cart-range */
+.design-cart-dimension__range {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--design-cart-dim-track);
+  border-radius: var(--design-cart-radius-full, 9999px);
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.design-cart-dimension__range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--design-cart-radius-full, 9999px);
+  background: linear-gradient(135deg, var(--design-cart-brand, #1fa28c), var(--design-cart-accent, #1ca7ca));
+  box-shadow: 0 2px 8px var(--design-cart-brand-glow, rgba(31, 162, 140, 0.35));
+  cursor: grab;
+  transition: scale var(--design-cart-transition, 180ms ease);
+}
+
+.design-cart-dimension__range::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  scale: 1.12;
+}
+
+.design-cart-dimension__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: var(--design-cart-radius-full, 9999px);
+  background: linear-gradient(135deg, var(--design-cart-brand, #1fa28c), var(--design-cart-accent, #1ca7ca));
+  box-shadow: 0 2px 8px var(--design-cart-brand-glow, rgba(31, 162, 140, 0.35));
+  cursor: grab;
+}
+
+.design-cart-dimension__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.design-cart-dimension__number {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--design-cart-bg, #fff);
+  border: 1.5px solid var(--design-cart-border, #d8dee8);
+  border-radius: var(--design-cart-radius-sm, 6px);
+  color: var(--design-cart-text, #262c38);
+  outline: none;
+  transition: border-color var(--design-cart-transition, 180ms ease), box-shadow var(--design-cart-transition, 180ms ease);
+}
+
+.design-cart-dimension__number:focus {
+  border-color: var(--design-cart-brand, #1fa28c);
+  box-shadow: 0 0 0 3px var(--design-cart-brand-glow, rgba(31, 162, 140, 0.35));
+}
+
+.design-cart-dimension__number::-webkit-outer-spin-button,
+.design-cart-dimension__number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.design-cart-dimension__number[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Przełącznik px / % */
+.design-cart-dimension__units {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--design-cart-bg-muted, #f4f7f9);
+  border: 1px solid var(--design-cart-border, #d8dee8);
+  border-radius: var(--design-cart-radius-full, 9999px);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.design-cart-dimension__unit-btn {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+}
+
+.design-cart-dimension__unit-radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.design-cart-dimension__unit-label {
+  display: block;
+  min-width: 2.35rem;
+  padding: 0.4rem 0.55rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  border-radius: var(--design-cart-radius-full, 9999px);
+  color: var(--design-cart-text-muted, #5c6578);
+  transition: all var(--design-cart-transition, 180ms ease);
+}
+
+.design-cart-dimension__unit-btn:hover .design-cart-dimension__unit-label {
+  color: var(--design-cart-brand, #1fa28c);
+}
+
+.design-cart-dimension__unit-radio:checked + .design-cart-dimension__unit-label {
+  background: var(--design-cart-bg-elevated, #fff);
+  color: var(--design-cart-brand, #1fa28c);
+  box-shadow: var(--design-cart-shadow-sm, 0 1px 2px rgba(38, 44, 56, 0.06));
+}
+
+.design-cart-dimension__unit-radio:focus-visible + .design-cart-dimension__unit-label {
+  outline: 2px solid var(--design-cart-brand, #1fa28c);
+  outline-offset: 2px;
+}
+
+/* Para W × H */
+.design-cart-dimension-pair {
+  display: grid;
+  gap: var(--design-cart-space-md, 1rem);
+}
+
+@media (min-width: 540px) {
+  .design-cart-dimension-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.design-cart-dimension-pair__shared-units {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: -0.25rem;
+}
+
+.design-cart-dimension-pair__shared-units .design-cart-dimension__units {
+  margin: 0;
+}
+
+.design-cart-dimension-pair__shared-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--design-cart-text-muted, #5c6578);
+}
+
+/* Wariant bez przełącznika (tylko px) */
+.design-cart-dimension--fixed .design-cart-dimension__row {
+  grid-template-columns: 1fr;
+}
+
+.design-cart-dimension--fixed .design-cart-dimension__suffix {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--design-cart-text-muted, #5c6578);
+  pointer-events: none;
+}
+
+.design-cart-dimension--fixed .design-cart-dimension__number-wrap {
+  position: relative;
+}
+
+.design-cart-dimension--fixed .design-cart-dimension__number {
+  padding-right: 2.25rem;
+  text-align: left;
+}
+
+.design-cart-interface.design-cart-dark .design-cart-dimension__number,
+.design-cart-page.design-cart-dark .design-cart-dimension__number {
+  background: var(--design-cart-surface, #262c38);
+  border-color: var(--design-cart-border, #3a4254);
+}
+
+.design-cart-interface.design-cart-dark .design-cart-dimension__units,
+.design-cart-page.design-cart-dark .design-cart-dimension__units {
+  background: var(--design-cart-bg-muted, #222833);
+  border-color: var(--design-cart-border, #3a4254);
+}
+
+.design-cart-interface.design-cart-dark .design-cart-dimension__unit-radio:checked + .design-cart-dimension__unit-label,
+.design-cart-page.design-cart-dark .design-cart-dimension__unit-radio:checked + .design-cart-dimension__unit-label {
+  background: var(--design-cart-bg-elevated, #1a1f28);
+}
